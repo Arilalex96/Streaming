@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ringside – Boxing and UFC Streaming</title>
-<meta name="claude:search" content="Boxing and UFC video streaming landing page in a YouTube-style layout. It has a hero, a video player that uses a Google Drive embed, a video description, Boxing and UFC filters, and a list of videos below. Dark look with a championship-belt gold accent.">
+<meta name="claude:search" content="Boxing and UFC video streaming landing page in a YouTube-style layout. It has a hero, Boxing and UFC filters, and a feed of video cards with automatic Google Drive thumbnails. Clicking a card plays the video right in place. Dark look with a championship-belt gold accent.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -28,33 +28,34 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var
 .hero h1{font-size:clamp(44px,9vw,92px);font-weight:800;max-width:11ch}
 .hero p{max-width:46ch;color:#b6bfce;font-size:18px;margin:16px 0 24px}
 .btn{display:inline-block;background:#e8b230;color:#12161d;border:0;padding:12px 24px;border-radius:6px;font-weight:600;text-decoration:none}
-main{padding:20px 16px 40px}
-.player{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;position:relative}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.ph{position:absolute;inset:0;display:grid;place-content:center;gap:8px;text-align:center;padding:20px;color:#c8d0dd;background:radial-gradient(circle at 50% 30%,#223049,#06080c)}
-.ph b{font:800 clamp(22px,4vw,34px) "Barlow Condensed",Impact,sans-serif;color:#f2f4f8}
-.ph small{max-width:52ch;margin:0 auto}
-#vtitle{font-size:clamp(24px,4vw,34px);font-weight:700;margin:16px 0 6px}
-.meta{color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}
+main{padding:24px 16px 40px}
 .av{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif;flex:none}
-.ch{flex:1;min-width:150px;line-height:1.25}.ch span{display:block;color:var(--muted);font-size:13px}
 .pill{border:1px solid var(--border);background:var(--chip);border-radius:999px;padding:8px 16px;font-weight:500}
 .pill[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.desc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;max-width:80ch}
-.chips{display:flex;gap:8px;margin:32px 0 16px;overflow-x:auto;padding-bottom:4px}
+.chips{display:flex;gap:8px;margin:0 0 20px;overflow-x:auto;padding-bottom:4px}
 .chips .pill{white-space:nowrap}
-.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px 16px}
-.card{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:12px}
-.card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.thumb{aspect-ratio:16/9;border-radius:12px;position:relative;background:linear-gradient(135deg,hsl(var(--h) 55% 30%),hsl(var(--h) 60% 9%));overflow:hidden}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-flow:dense;gap:28px 16px}
+.card{display:block}
+.card.on{grid-column:1/-1;max-width:960px}
+.thumb{display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h) 55% 30%),hsl(var(--h) 60% 9%))}
 .thumb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.05) 22px 24px)}
+.thumb img,.thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.thumb img{object-fit:cover}
+.card.on .thumb{background:#000;cursor:default}
+.card.on .thumb::before{display:none}
 .tag,.dur{position:absolute;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff}
 .tag{left:8px;top:8px}.dur{right:8px;bottom:8px}
-.card.on .thumb{box-shadow:0 0 0 3px var(--accent)}
+.pi{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.62);display:grid;place-items:center}
+.pi::before{content:"";margin-left:4px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.thumb:hover .pi{background:rgba(0,0,0,.85)}
+.ph{position:absolute;inset:0;display:grid;place-content:center;gap:8px;text-align:center;padding:20px;color:#c8d0dd;background:radial-gradient(circle at 50% 30%,#223049,#06080c)}
+.ph b{font:800 clamp(20px,4vw,32px) "Barlow Condensed",Impact,sans-serif;color:#f2f4f8}
+.ph small{max-width:52ch;margin:0 auto}
 .ci{display:flex;gap:10px;margin-top:10px}
 .ci h3{font-size:20px;font-weight:700}
 .ci p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.cdesc{margin:12px 0 0;max-width:80ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .empty{grid-column:1/-1;color:var(--muted);padding:24px 0}
 footer{border-top:1px solid var(--border);padding:24px 16px;color:var(--muted);font-size:14px;text-align:center}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -75,19 +76,6 @@ footer{border-top:1px solid var(--border);padding:24px 16px;color:var(--muted);f
 </section>
 
 <main class="wrap" id="tonton">
-  <!-- PLAYER: the Google Drive iframe is inserted here automatically by the script below -->
-  <div class="player" id="player"></div>
-  <h2 id="vtitle"></h2>
-  <div class="meta"><span id="vviews"></span><span id="vdate"></span><span id="vcat"></span></div>
-  <div class="row">
-    <div class="av">R</div>
-    <div class="ch"><b>Ringside Official</b><span>Boxing and MMA broadcasts</span></div>
-    <button class="pill" id="sub" aria-pressed="false">Subscribe</button>
-    <button class="pill" id="like" aria-pressed="false">Like</button>
-    <button class="pill" id="share">Share</button>
-  </div>
-  <div class="desc" id="vdesc"></div>
-
   <div class="chips" id="chips" role="group" aria-label="Categories"></div>
   <div class="feed" id="feed"></div>
 </main>
@@ -96,7 +84,8 @@ footer{border-top:1px solid var(--border);padding:24px 16px;color:var(--muted);f
 <script>
 /* ===== SET YOUR VIDEOS HERE =====
    drive: paste a Google Drive file ID or link (the file must be shared as "Anyone with the link").
-   While it still starts with "PASTE", the player shows a setup screen. */
+   thumb: optional. Leave it out and the thumbnail is taken from Google Drive automatically.
+   While drive still starts with "PASTE", the card shows a setup screen when clicked. */
 const VIDEOS = [
   {title:"Naoya Inoue VS Gervonta Davis", cat:"Boxing", dur:"48:20", views:"1.2M views", date:"2 days ago", drive:"https://drive.google.com/file/d/18075A_UGVPtDPdFhxW1hyk_M0VpzXD44/view?usp=drivesdk", desc:"A full twelve-round bout for the heavyweight belt. Replace this title and description with your own video details."},
   {title:"Islam Makhachev vs Ilia Topuria", cat:"UFC", dur:"25:10", views:"860K views", date:"5 days ago", drive:"https://drive.google.com/file/d/1XPkH_AQ0gaGCAOkUi75v5DKEJFprIDjI/view?usp=drivesdk", desc:"Five rounds inside the octagon, from striking exchanges to the ground game."},
@@ -107,30 +96,41 @@ const VIDEOS = [
 ];
 
 const $ = s => document.querySelector(s);
-let cur = 0, cat = "All", term = "";
+let cur = -1, cat = "All", term = "", subbed = false;
+const liked = new Set();
 
 function driveId(v){
   const s = String(v).trim();
   const m = s.match(/\/d\/([\w-]+)/) || s.match(/[?&]id=([\w-]+)/);
   return m ? m[1] : s;
 }
+const real = v => v.drive && !/^PASTE/i.test(v.drive);
+const thumbUrl = v => v.thumb || (real(v) ? "https://drive.google.com/thumbnail?id=" + encodeURIComponent(driveId(v.drive)) + "&sz=w640" : "");
 
-function play(i, jump){
-  cur = i;
-  const v = VIDEOS[i], box = $("#player");
-  if(/^PASTE/i.test(v.drive) || !v.drive){
-    box.innerHTML = '<div class="ph"><b>Video not set up yet</b><small>Open the page code and fill the drive field in the VIDEOS list with a Google Drive file ID or link. Make sure the file is shared with anyone who has the link.</small></div>';
-  } else {
-    box.innerHTML = '<iframe src="https://drive.google.com/file/d/' + encodeURIComponent(driveId(v.drive)) + '/preview" allow="autoplay; fullscreen" allowfullscreen title="Video player"></iframe>';
+function media(v, playing){
+  if(playing){
+    return real(v)
+      ? '<iframe src="https://drive.google.com/file/d/' + encodeURIComponent(driveId(v.drive)) + '/preview" allow="autoplay; fullscreen" allowfullscreen title="Video player"></iframe>'
+      : '<div class="ph"><b>Video not set up yet</b><small>Fill the drive field for this video in the VIDEOS list with a Google Drive file ID or link, and share the file with anyone who has the link.</small></div>';
   }
-  $("#vtitle").textContent = v.title;
-  $("#vviews").textContent = v.views;
-  $("#vdate").textContent = v.date;
-  $("#vcat").textContent = v.cat;
-  $("#vdesc").textContent = v.desc;
-  $("#like").setAttribute("aria-pressed","false");
-  renderFeed();
-  if(jump) $("#tonton").scrollIntoView();
+  const t = thumbUrl(v);
+  return (t ? '<img src="' + t + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') +
+    '<span class="tag">' + v.cat + '</span><span class="dur">' + v.dur + '</span><span class="pi"></span>';
+}
+
+function card(v, i){
+  const on = i === cur, h = v.cat === "UFC" ? 8 + i*14 : 215 + i*12;
+  const top = on
+    ? '<div class="thumb" style="--h:' + h + '">' + media(v, true) + '</div>'
+    : '<button class="thumb" style="--h:' + h + '" aria-label="Play ' + v.title + '">' + media(v, false) + '</button>';
+  const info = '<div class="ci"><div class="av">R</div><div><h3>' + v.title + '</h3><p>Ringside Official<br>' + v.views + ', ' + v.date + '</p></div></div>';
+  const more = on
+    ? '<p class="cdesc">' + v.desc + '</p><div class="acts">' +
+      '<button class="pill" data-a="sub" aria-pressed="' + subbed + '">' + (subbed ? "Subscribed" : "Subscribe") + '</button>' +
+      '<button class="pill" data-a="like" aria-pressed="' + liked.has(i) + '">Like</button>' +
+      '<button class="pill" data-a="share">Share</button></div>'
+    : '';
+  return '<article class="card' + (on ? ' on' : '') + '" data-i="' + i + '">' + top + info + more + '</article>';
 }
 
 function renderChips(){
@@ -142,36 +142,43 @@ function renderFeed(){
   const t = term.toLowerCase();
   const html = VIDEOS.map((v,i) => ({v,i}))
     .filter(({v}) => (cat === "All" || v.cat === cat) && v.title.toLowerCase().includes(t))
-    .map(({v,i}) =>
-      '<button class="card' + (i === cur ? ' on' : '') + '" data-i="' + i + '">' +
-      '<div class="thumb" style="--h:' + (v.cat === "UFC" ? 8 + i*14 : 215 + i*12) + '"><span class="tag">' + v.cat + '</span><span class="dur">' + v.dur + '</span></div>' +
-      '<div class="ci"><div class="av">R</div><div><h3>' + v.title + '</h3><p>Ringside Official<br>' + v.views + ', ' + v.date + '</p></div></div></button>').join("");
+    .map(({v,i}) => card(v,i)).join("");
   $("#feed").innerHTML = html || '<p class="empty">No videos match. Try another keyword or category.</p>';
 }
 
+async function share(b){
+  try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
+  catch(_) { b.textContent = "Copy from the address bar"; }
+  setTimeout(() => b.textContent = "Share", 2000);
+}
+
 $("#feed").addEventListener("click", e => {
+  const a = e.target.closest("[data-a]");
+  if(a){
+    if(a.dataset.a === "sub"){ subbed = !subbed; a.setAttribute("aria-pressed", subbed); a.textContent = subbed ? "Subscribed" : "Subscribe"; }
+    else if(a.dataset.a === "like"){
+      const i = +a.closest(".card").dataset.i;
+      liked.has(i) ? liked.delete(i) : liked.add(i);
+      a.setAttribute("aria-pressed", liked.has(i));
+    } else share(a);
+    return;
+  }
   const c = e.target.closest(".card");
-  if(c) play(+c.dataset.i, true);
+  if(c && !c.classList.contains("on")){
+    cur = +c.dataset.i;
+    renderFeed();
+    $("#feed .card.on").scrollIntoView({block:"nearest", behavior:"smooth"});
+  }
 });
+$("#feed").addEventListener("error", e => { if(e.target.tagName === "IMG") e.target.remove(); }, true);
 $("#chips").addEventListener("click", e => {
   const b = e.target.closest("[data-c]");
   if(b){ cat = b.dataset.c; renderChips(); renderFeed(); }
 });
 $("#q").addEventListener("input", e => { term = e.target.value; renderFeed(); });
-["sub","like"].forEach(id => $("#" + id).addEventListener("click", e => {
-  const b = e.currentTarget;
-  b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
-  if(id === "sub") b.textContent = b.getAttribute("aria-pressed") === "true" ? "Subscribed" : "Subscribe";
-}));
-$("#share").addEventListener("click", async e => {
-  const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
-  catch(_) { b.textContent = "Copy from the address bar"; }
-  setTimeout(() => b.textContent = "Share", 2000);
-});
 
 renderChips();
-play(0, false);
+renderFeed();
 </script>
 </body>
 </html>
