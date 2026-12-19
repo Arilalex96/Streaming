@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ringside – Boxing and UFC Streaming</title>
+<meta name="claude:search" content="Boxing and UFC video streaming landing page in a YouTube-style layout. It has a hero, a video player that uses a Google Drive embed, a video description, Boxing and UFC filters, and a list of videos below. Dark look with a championship-belt gold accent.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef0f3;--surface:#fff;--text:#12161d;--muted:#5d6675;--border:#d9dde4;--chip:#e2e6ec;--accent:#b9850a;--accent-ink:#12161d;--live:#d62828;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--surface:#161c26;--text:#eef1f6;--muted:#97a1b2;--border:#262e3b;--chip:#1f2733;--accent:#e8b230;--accent-ink:#12161d}}
+:root[data-theme="dark"]{--bg:#0d1117;--surface:#161c26;--text:#eef1f6;--muted:#97a1b2;--border:#262e3b;--chip:#1f2733;--accent:#e8b230;--accent-ink:#12161d}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Barlow,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:10px 16px}
+.logo{font:800 26px "Barlow Condensed",Impact,sans-serif;letter-spacing:.5px;white-space:nowrap}
+.logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--live);margin-right:6px}
+.search{flex:1;max-width:460px;margin-left:auto;padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit}
+.hero{background:linear-gradient(160deg,#1a2233,#0b0f16);color:#f2f4f8;padding:56px 16px 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:18px;height:22px;background:linear-gradient(#e8b230 0 4px,transparent 4px 9px,#f2f4f8 9px 13px,transparent 13px 18px,#d62828 18px 22px);opacity:.9}
+.wrap{max-width:1180px;margin:0 auto}
+.hero h1{font-size:clamp(44px,9vw,92px);font-weight:800;max-width:11ch}
+.hero p{max-width:46ch;color:#b6bfce;font-size:18px;margin:16px 0 24px}
+.btn{display:inline-block;background:#e8b230;color:#12161d;border:0;padding:12px 24px;border-radius:6px;font-weight:600;text-decoration:none}
+main{padding:20px 16px 40px}
+.player{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;position:relative}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{position:absolute;inset:0;display:grid;place-content:center;gap:8px;text-align:center;padding:20px;color:#c8d0dd;background:radial-gradient(circle at 50% 30%,#223049,#06080c)}
+.ph b{font:800 clamp(22px,4vw,34px) "Barlow Condensed",Impact,sans-serif;color:#f2f4f8}
+.ph small{max-width:52ch;margin:0 auto}
+#vtitle{font-size:clamp(24px,4vw,34px);font-weight:700;margin:16px 0 6px}
+.meta{color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}
+.av{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif;flex:none}
+.ch{flex:1;min-width:150px;line-height:1.25}.ch span{display:block;color:var(--muted);font-size:13px}
+.pill{border:1px solid var(--border);background:var(--chip);border-radius:999px;padding:8px 16px;font-weight:500}
+.pill[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.desc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;max-width:80ch}
+.chips{display:flex;gap:8px;margin:32px 0 16px;overflow-x:auto;padding-bottom:4px}
+.chips .pill{white-space:nowrap}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px 16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:block;border-radius:12px}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.thumb{aspect-ratio:16/9;border-radius:12px;position:relative;background:linear-gradient(135deg,hsl(var(--h) 55% 30%),hsl(var(--h) 60% 9%));overflow:hidden}
+.thumb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.05) 22px 24px)}
+.tag,.dur{position:absolute;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff}
+.tag{left:8px;top:8px}.dur{right:8px;bottom:8px}
+.card.on .thumb{box-shadow:0 0 0 3px var(--accent)}
+.ci{display:flex;gap:10px;margin-top:10px}
+.ci h3{font-size:20px;font-weight:700}
+.ci p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.empty{grid-column:1/-1;color:var(--muted);padding:24px 0}
+footer{border-top:1px solid var(--border);padding:24px 16px;color:var(--muted);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i></i>Ringside</div>
+  <input class="search" id="q" type="search" placeholder="Search fights" aria-label="Search videos">
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Watch the best fights, anytime</h1>
+    <p>Full fights, knockout highlights, and UFC main cards in one place. Pick a video and press play.</p>
+    <a class="btn" href="#tonton">Start watching</a>
+  </div>
+</section>
+
+<main class="wrap" id="tonton">
+  <!-- PLAYER: the Google Drive iframe is inserted here automatically by the script below -->
+  <div class="player" id="player"></div>
+  <h2 id="vtitle"></h2>
+  <div class="meta"><span id="vviews"></span><span id="vdate"></span><span id="vcat"></span></div>
+  <div class="row">
+    <div class="av">R</div>
+    <div class="ch"><b>Ringside Official</b><span>Boxing and MMA broadcasts</span></div>
+    <button class="pill" id="sub" aria-pressed="false">Subscribe</button>
+    <button class="pill" id="like" aria-pressed="false">Like</button>
+    <button class="pill" id="share">Share</button>
+  </div>
+  <div class="desc" id="vdesc"></div>
+
+  <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  <div class="feed" id="feed"></div>
+</main>
+<footer>Ringside. All videos are played through Google Drive.</footer>
+
+<script>
+/* ===== SET YOUR VIDEOS HERE =====
+   drive: paste a Google Drive file ID or link (the file must be shared as "Anyone with the link").
+   While it still starts with "PASTE", the player shows a setup screen. */
+const VIDEOS = [
+  {title:"Full fight: heavyweight title showdown", cat:"Boxing", dur:"48:20", views:"1.2M views", date:"2 days ago", drive:"PASTE_DRIVE_ID_1", desc:"A full twelve-round bout for the heavyweight belt. Replace this title and description with your own video details."},
+  {title:"UFC main event: middleweight title fight", cat:"UFC", dur:"25:10", views:"860K views", date:"5 days ago", drive:"PASTE_DRIVE_ID_2", desc:"Five rounds inside the octagon, from striking exchanges to the ground game."},
+  {title:"Best knockouts of the month", cat:"Boxing", dur:"09:32", views:"2.4M views", date:"1 week ago", drive:"PASTE_DRIVE_ID_3", desc:"A collection of clean shots that ended fights early."},
+  {title:"Fastest submissions compilation", cat:"UFC", dur:"11:05", views:"540K views", date:"2 weeks ago", drive:"PASTE_DRIVE_ID_4", desc:"Chokes and locks that finished the fight in seconds."},
+  {title:"Sparring: inside a champion training camp", cat:"Boxing", dur:"14:48", views:"310K views", date:"3 weeks ago", drive:"PASTE_DRIVE_ID_5", desc:"One full training session before fight night."},
+  {title:"Main card preview for this week", cat:"UFC", dur:"07:21", views:"190K views", date:"1 month ago", drive:"PASTE_DRIVE_ID_6", desc:"A rundown of every main card fight and who is favored."}
+];
+
+const $ = s => document.querySelector(s);
+let cur = 0, cat = "All", term = "";
+
+function driveId(v){
+  const s = String(v).trim();
+  const m = s.match(/\/d\/([\w-]+)/) || s.match(/[?&]id=([\w-]+)/);
+  return m ? m[1] : s;
+}
+
+function play(i, jump){
+  cur = i;
+  const v = VIDEOS[i], box = $("#player");
+  if(/^PASTE/i.test(v.drive) || !v.drive){
+    box.innerHTML = '<div class="ph"><b>Video not set up yet</b><small>Open the page code and fill the drive field in the VIDEOS list with a Google Drive file ID or link. Make sure the file is shared with anyone who has the link.</small></div>';
+  } else {
+    box.innerHTML = '<iframe src="https://drive.google.com/file/d/' + encodeURIComponent(driveId(v.drive)) + '/preview" allow="autoplay; fullscreen" allowfullscreen title="Video player"></iframe>';
+  }
+  $("#vtitle").textContent = v.title;
+  $("#vviews").textContent = v.views;
+  $("#vdate").textContent = v.date;
+  $("#vcat").textContent = v.cat;
+  $("#vdesc").textContent = v.desc;
+  $("#like").setAttribute("aria-pressed","false");
+  renderFeed();
+  if(jump) $("#tonton").scrollIntoView();
+}
+
+function renderChips(){
+  $("#chips").innerHTML = ["All","Boxing","UFC"].map(c =>
+    '<button class="pill" data-c="' + c + '" aria-pressed="' + (c === cat) + '">' + c + '</button>').join("");
+}
+
+function renderFeed(){
+  const t = term.toLowerCase();
+  const html = VIDEOS.map((v,i) => ({v,i}))
+    .filter(({v}) => (cat === "All" || v.cat === cat) && v.title.toLowerCase().includes(t))
+    .map(({v,i}) =>
+      '<button class="card' + (i === cur ? ' on' : '') + '" data-i="' + i + '">' +
+      '<div class="thumb" style="--h:' + (v.cat === "UFC" ? 8 + i*14 : 215 + i*12) + '"><span class="tag">' + v.cat + '</span><span class="dur">' + v.dur + '</span></div>' +
+      '<div class="ci"><div class="av">R</div><div><h3>' + v.title + '</h3><p>Ringside Official<br>' + v.views + ', ' + v.date + '</p></div></div></button>').join("");
+  $("#feed").innerHTML = html || '<p class="empty">No videos match. Try another keyword or category.</p>';
+}
+
+$("#feed").addEventListener("click", e => {
+  const c = e.target.closest(".card");
+  if(c) play(+c.dataset.i, true);
+});
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-c]");
+  if(b){ cat = b.dataset.c; renderChips(); renderFeed(); }
+});
+$("#q").addEventListener("input", e => { term = e.target.value; renderFeed(); });
+["sub","like"].forEach(id => $("#" + id).addEventListener("click", e => {
+  const b = e.currentTarget;
+  b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+  if(id === "sub") b.textContent = b.getAttribute("aria-pressed") === "true" ? "Subscribed" : "Subscribe";
+}));
+$("#share").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; }
+  catch(_) { b.textContent = "Copy from the address bar"; }
+  setTimeout(() => b.textContent = "Share", 2000);
+});
+
+renderChips();
+play(0, false);
+</script>
+</body>
+</html>
